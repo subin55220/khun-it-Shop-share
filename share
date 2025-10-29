@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flex Message Share App</title>
+    <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+</head>
+<body>
+    <h1>แอปแชร์ Flex Message</h1>
+    <textarea id="flexJsonInput" placeholder="วางโค้ด JSON ของ Flex Message ของคุณที่นี่..." rows="15" style="width: 100%;"></textarea>
+    <br><br>
+    <button id="shareButton" style="display: none;">แชร์ Flex Message</button>
+
+    <script>
+        const liffId = '2008382174-9EljO4qR'; // ใส่ LIFF ID ของคุณที่นี่
+        const shareButton = document.getElementById('shareButton');
+        const jsonInput = document.getElementById('flexJsonInput');
+
+        async function initializeApp() {
+            await liff.init({ liffId: liffId });
+            // แสดงปุ่มแชร์เฉพาะเมื่อเปิดในแอป LINE
+            if (liff.isInClient()) {
+                shareButton.style.display = 'block';
+            }
+        }
+
+        async function shareMessage() {
+            try {
+                // อ่านและแปลง JSON ที่ผู้ใช้ป้อน
+                const flexMessageJson = JSON.parse(jsonInput.value);
+                // ใช้ฟังก์ชันแชร์ข้อความ
+                await liff.shareTargetPicker([flexMessageJson]);
+            } catch (error) {
+                alert('เกิดข้อผิดพลาด: ' + error.message);
+            }
+        }
+
+        // กำหนด Event Listener
+        shareButton.onclick = shareMessage;
+        // เริ่มต้นแอป
+        initializeApp();
+    </script>
+</body>
+</html>
